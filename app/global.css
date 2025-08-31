@@ -1,0 +1,181 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+
+    /* Barcelona Gradient Background */
+    background: linear-gradient(135deg, #004D98, #A50044);
+    background-size: cover;
+    background-position: center;
+}
+
+main {
+    width: 80vw;
+    height: 80vh;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 25px rgba(0,0,0,0.6);
+    color: white;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* ===== Messages Section ===== */
+section {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+    padding: 10px 15px;
+}
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px; /* thoda gap neeche bubbles ke liye */
+}
+
+
+
+
+/* ===== Chat Bubbles ===== */
+.bubble {
+    max-width: 70%;
+    margin: 8px 0;
+    padding: 12px 16px;
+    font-size: 15px;
+    border-radius: 16px;
+    line-height: 1.4;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    box-shadow:
+            rgba(0, 77, 152, 0.3) 0 3px 10px,
+            rgba(165, 0, 68, 0.25) 0 6px 16px,
+            rgba(0, 0, 0, 0.15) 0 2px 6px;
+}
+
+/* User bubble → right aligned */
+.bubble.user {
+    margin-left: auto;
+    background: maroon;
+    color: white;
+    border-radius: 20px 20px 0 20px;
+    text-align: right;
+}
+
+/* Assistant bubble → left aligned */
+.bubble.assistant {
+    margin-right: auto;
+    background: darkgoldenrod;
+    color: white;
+    border-radius: 20px 20px 20px 0;
+    text-align: left;
+}
+
+/* ===== Loader ===== */
+.loader {
+    margin: 10px auto;
+    width: 60px;
+    aspect-ratio: 4;
+    background:
+            radial-gradient(circle closest-side, #EDBB00 90%, #A50044) 0% 50% / calc(100%/3) 100% no-repeat,
+            radial-gradient(circle closest-side, #EDBB00 90%, #A50044) 50% 50% / calc(100%/3) 100% no-repeat,
+            radial-gradient(circle closest-side, #EDBB00 90%, #A50044) 100% 50% / calc(100%/3) 100% no-repeat;
+    animation: loading 1s infinite linear;
+}
+
+@keyframes loading {
+    20% { background-size: calc(100%/3) 0, calc(100%/3) 100%, calc(100%/3) 100%; }
+    40% { background-size: calc(100%/3) 100%, calc(100%/3) 0, calc(100%/3) 100%; }
+    60% { background-size: calc(100%/3) 100%, calc(100%/3) 100%, calc(100%/3) 0; }
+}
+
+/* ===== Input / Form Styling ===== */
+form {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 0;
+}
+
+.question-box {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #EDBB00;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: border 0.3s ease, background 0.3s ease;
+}
+
+.question-box::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+.question-box:focus {
+    border: 2px solid #EDBB00;
+    background: rgba(255,255,255,0.2);
+}
+
+form input[type="submit"] {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #004D98, #A50044);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input[type="submit"]:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ===== Suggestion Chips (Blaugrana Theme) ===== */
+.prompt-suggestion-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 12px;
+}
+
+.prompt-suggestion-row button {
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.08);
+    color: #fff;
+}
+
+/* alternate colours using nth-child */
+.prompt-suggestion-row button:nth-child(odd) {
+    background: linear-gradient(135deg, #87b0e6, #3564a8); /* Blaugrana blue gradient */
+}
+
+.prompt-suggestion-row button:nth-child(even) {
+    background: linear-gradient(135deg, #d96b8a, #8c2745); /* Blaugrana maroon gradient */
+}
+
+.prompt-suggestion-row button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    filter: brightness(1.08);
+}
